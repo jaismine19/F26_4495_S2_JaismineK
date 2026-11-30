@@ -75,3 +75,4 @@
 | Nov 26, 2026 | 0.5 | Updated the Overview and Machine Learning pages to show a clear "live-data simulation is ON" notice and the number of rows being analyzed, and explained the toggle in the Methodology page and the README |
 | Nov 27, 2026 | 0.5 | Checked the whole app with the toggle on and off, then committed and pushed the work to GitHub |
 | Nov 29, 2026 | 0.5 | Prepared Progress Report #4: the work-log table, the summary, the repo check-in list, and the AI-use section |
+| Nov 29, 2026 | 0.5 | Added 30 demo incidents through the same checked path as the Add Incident form (validation, safe storage, audit log) so the live-data toggle has enough entries to show, and checked them in the app with the toggle on |
