@@ -74,3 +74,4 @@
 | Nov 25, 2026 | 0.5 | Wrote tests for the toggle merge and the fetch-all-records database change (109 tests passing in total) |
 | Nov 26, 2026 | 0.5 | Updated the Overview and Machine Learning pages to show a clear "live-data simulation is ON" notice and the number of rows being analyzed, and explained the toggle in the Methodology page and the README |
 | Nov 27, 2026 | 0.5 | Checked the whole app with the toggle on and off, then committed and pushed the work to GitHub |
+| Nov 29, 2026 | 0.5 | Prepared Progress Report #4: the work-log table, the summary, the repo check-in list, and the AI-use section |
