@@ -3,7 +3,7 @@
 Login (RBAC + attempt limiting + audit) -> validated form (allow-lists, date
 checks, sanitization) -> parameterized SQLite insert -> user-entered records
 displayed separately from public VPD data. The audit trail itself is shown on
-the administrator-only Audit Log page.
+the administrator-only Security Activity page.
 """
 from datetime import date
 
@@ -93,12 +93,12 @@ if not has_permission(user, "add_incident"):
 if has_permission(user, "view_audit"):
     st.info(
         "Your role (Administrator) can add incidents, see all entered "
-        "records, and view the Audit Log page."
+        "records, and view the Security Activity page."
     )
 elif has_permission(user, "view_all"):
     st.info(
         "Your role (Analyst) can add incidents and see all entered records, "
-        "but cannot view the Audit Log."
+        "but cannot view the Security Activity page."
     )
 else:
     st.info(

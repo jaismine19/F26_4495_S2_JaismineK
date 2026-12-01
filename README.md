@@ -91,7 +91,8 @@ streamlit run Implementation/app/Home.py
 - Privacy review & data protection requirements (`docs/security/privacy_and_data_protection.md`)
 - Reproducible download, inspection, and cleaning scripts (`Implementation/scripts/`)
 - Streamlit app: Overview, Temporal Analysis, Statistical Analysis, Crime Map,
-  Machine Learning, Add Incident, Security, Methodology, and Audit Log pages
+  Machine Learning, Add Incident, Security, Methodology, and Security Activity
+  dashboard pages
 - End-to-end Add Incident feature: validated form (crime type, neighbourhood,
   date, hour, location, notes) -> SQLite (parameterized queries) -> RBAC +
   audit trail -> separate user-entries display (admins see all records,
