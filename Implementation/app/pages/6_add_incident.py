@@ -5,6 +5,7 @@ checks, sanitization) -> parameterized SQLite insert -> user-entered records
 displayed separately from public VPD data. The audit trail itself is shown on
 the administrator-only Security Activity page.
 """
+import html
 from datetime import date
 
 import streamlit as st
@@ -24,15 +25,78 @@ from app.utils.auth import (
 from app.utils.validation import (
     ALLOWED_CRIME_TYPES,
     ALLOWED_NEIGHBOURHOODS,
+    validate_date,
     validate_incident_record,
+    validate_location,
     validate_notes,
 )
 
+CRIME_COLORS = {
+    "Break and Enter Commercial": "#ef6c00",
+    "Break and Enter Residential/Other": "#e65100",
+    "Homicide": "#b71c1c",
+    "Mischief": "#6a1b9a",
+    "Offence Against a Person": "#c62828",
+    "Other Theft": "#1565c0",
+    "Theft from Vehicle": "#0d47a1",
+    "Theft of Bicycle": "#0277bd",
+    "Theft of Vehicle": "#00695c",
+    "Vehicle Collision or Pedestrian Struck (with Fatality)": "#7b1fa2",
+    "Vehicle Collision or Pedestrian Struck (with Injury)": "#8e24aa",
+}
+
+
+def _esc(value) -> str:
+    return html.escape(str(value))
+
+
+def _ok(text: str) -> None:
+    st.markdown(
+        f"<span style='color:#2e7d32;font-size:0.85rem'>\u2713 {_esc(text)}</span>",
+        unsafe_allow_html=True,
+    )
+
+
+def _err(text: str) -> None:
+    st.markdown(
+        f"<span style='color:#c62828;font-size:0.85rem'>\u2717 {_esc(text)}</span>",
+        unsafe_allow_html=True,
+    )
+
+
+def _hint(text: str) -> None:
+    st.markdown(
+        f"<span style='color:#9e9e9e;font-size:0.85rem'>{_esc(text)}</span>",
+        unsafe_allow_html=True,
+    )
+
+
+def _record_card(rec: dict) -> str:
+    color = CRIME_COLORS.get(rec["crime_type"], "#37474f")
+    hour_str = f"{rec['hour']:02d}:00" if rec["hour"] is not None else "time not recorded"
+    card = (
+        "<div style='border-left:4px solid " + color + "; padding:8px 14px; "
+        "margin:8px 0; border-radius:6px; background:#fafafa;'>"
+        "<div style='font-weight:600;color:" + color + "'>" + _esc(rec["crime_type"]) + "</div>"
+        "<div style='color:#333'>" + _esc(rec["neighbourhood"]) + " &middot; "
+        + _esc(rec["incident_date"]) + " &middot; " + hour_str + "</div>"
+        "<div style='color:#555'>" + _esc(rec.get("location") or "") + "</div>"
+    )
+    if rec.get("notes"):
+        card += (
+            "<div style='color:#777;font-style:italic'>&ldquo;" + _esc(rec["notes"]) + "&rdquo;</div>"
+        )
+    card += (
+        "<div style='color:#999;font-size:0.82rem'>added by " + _esc(rec["created_by"])
+        + " &middot; " + _esc(rec["created_at"]) + "</div></div>"
+    )
+    return card
+
+
 st.title("Add Incident")
 st.markdown(
-    "Prototype incident-entry feature. User-entered records are stored in a "
-    "separate database table with `source='user'` and audit information; they "
-    "are never mixed into the public VPD dataset."
+    "Report a new incident. Entries are validated, sanitized, and stored "
+    "securely in a separate table (never mixed into the public VPD data)."
 )
 
 if "user" not in st.session_state:
@@ -82,99 +146,170 @@ if not is_session_valid(user):
     st.stop()
 
 refresh_session(user)
-st.success(f"Logged in as **{user['username']}** (role: {user['role']})")
+
 if st.button("Log out"):
     do_logout()
 
-if not has_permission(user, "add_incident"):
-    st.error("Your role is not allowed to add incidents.")
-    st.stop()
-
 if has_permission(user, "view_audit"):
     st.info(
-        "Your role (Administrator) can add incidents, see all entered "
-        "records, and view the Security Activity page."
+        "You are signed in as **Administrator** — you can add incidents, see "
+        "every record, and view the Security Activity dashboard."
     )
 elif has_permission(user, "view_all"):
     st.info(
-        "Your role (Analyst) can add incidents and see all entered records, "
-        "but cannot view the Security Activity page."
+        "You are signed in as **Analyst** — you can add incidents and see all "
+        "entered records, but not the Security Activity dashboard."
     )
 else:
     st.info(
-        "Your role (Data Entry) can add incidents but can only see the "
-        "records they entered themselves."
+        "You are signed in as **Data Entry** — you can add incidents but will "
+        "only see the records you entered yourself."
     )
 
-# ------------------------------------------------------------------- form
-st.markdown("### New incident form")
+tab_new, tab_entries = st.tabs(["New Incident", "Prototype Entries"])
 
-crime_type = st.selectbox(
-    "Crime type", sorted(ALLOWED_CRIME_TYPES), index=None,
-    placeholder="Select a crime type...",
-)
-incident_date = st.date_input(
-    "Incident date",
-    min_value=date(2003, 1, 1),
-    max_value=date.today(),
-)
-neighbourhood = st.selectbox(
-    "Neighbourhood", sorted(ALLOWED_NEIGHBOURHOODS), index=None,
-    placeholder="Select a neighbourhood...",
-)
-hour = st.selectbox(
-    "Hour of day",
-    ["Not recorded"] + list(range(24)),
-    index=0,
-    format_func=lambda h: "Not recorded" if h == "Not recorded" else f"{h:02d}:00",
-)
-location = st.text_input(
-    "Location (hundred block or general area)", max_chars=100,
-)
-notes = st.text_area("Notes (optional)", max_chars=200)
+# ------------------------------------------------------------- new incident
+with tab_new:
+    st.markdown("### Report an incident")
+    col_a, col_b = st.columns(2)
 
-if st.button("Submit incident"):
-    record = {
-        "crime_type": crime_type or "",
-        "incident_date": incident_date,
-        "neighbourhood": neighbourhood or "",
-        "hour": None if hour == "Not recorded" else int(hour),
-        "location": location or "",
-        "notes": notes or "",
-    }
-    is_valid, errors = validate_incident_record(record)
-    if not is_valid:
-        for field, message in errors.items():
-            st.error(f"{field}: {message}")
-    else:
-        record["notes"] = validate_notes(record["notes"])
-        new_id = db.insert_incident(record, user["username"], user["role"])
-        log_audit(
-            user["username"],
-            "incident_added",
-            f"id={new_id} type={record['crime_type']}",
+    with col_a:
+        crime_type = st.selectbox(
+            "Crime type",
+            sorted(ALLOWED_CRIME_TYPES),
+            index=None,
+            placeholder="Select a crime type...",
         )
-        st.success(f"Incident saved (id {new_id}). It appears below, tagged "
-                   "`source='user'` and kept separate from VPD data.")
+        if crime_type:
+            _ok("Recognized crime type")
+        else:
+            _hint("Required")
 
-# ------------------------------------------------- user-entered records list
-st.markdown("### Prototype entries (user-entered, separate from VPD data)")
-st.metric("Total user-entered incidents", db.count_incidents())
-if has_permission(user, "view_all"):
-    entries = db.fetch_incidents(limit=20)
-    st.caption(
-        f"Your role ({user['role']}) can see all entered records from every user."
+        neighbourhood = st.selectbox(
+            "Neighbourhood",
+            sorted(ALLOWED_NEIGHBOURHOODS),
+            index=None,
+            placeholder="Select a neighbourhood...",
+        )
+        if neighbourhood:
+            _ok("Recognized neighbourhood")
+        else:
+            _hint("Required")
+
+        incident_date = st.date_input(
+            "Incident date",
+            min_value=date(2003, 1, 1),
+            max_value=date.today(),
+        )
+        date_error = validate_date(incident_date)
+        if date_error:
+            _err(date_error)
+        else:
+            _ok("Valid date")
+
+    with col_b:
+        hour = st.selectbox(
+            "Hour of day",
+            ["Not recorded"] + list(range(24)),
+            index=0,
+            format_func=lambda h: "Not recorded" if h == "Not recorded" else f"{h:02d}:00",
+        )
+        if hour == "Not recorded":
+            _hint("Optional — leave as 'Not recorded' if unknown")
+
+        location = st.text_input(
+            "Location (hundred block or general area)",
+            max_chars=100,
+        )
+        loc_error, _ = validate_location(location or "")
+        if location and not loc_error:
+            _ok("Looks good")
+        elif location:
+            _err(loc_error)
+        else:
+            _hint("Required — e.g. '1200 block Granville St'")
+
+        notes = st.text_area("Notes (optional)", max_chars=200)
+        st.caption(f"{len(notes)}/200 characters")
+
+    st.markdown("### Live preview")
+    color = CRIME_COLORS.get(crime_type or "", "#bdbdbd")
+    preview = (
+        "<div style='border-left:4px solid " + color + "; padding:10px 16px; "
+        "margin:6px 0; border-radius:6px; background:#fafafa;'>"
+        "<div style='font-weight:600;color:" + color + "'>"
+        + (crime_type or "<span style='color:#9e9e9e'>Crime type not selected</span>")
+        + "</div>"
+        "<div style='color:#333'>"
+        + (neighbourhood or "<span style='color:#9e9e9e'>Neighbourhood not selected</span>")
+        + " &middot; " + incident_date.isoformat()
+        + " &middot; " + ("Not recorded" if hour == "Not recorded" else f"{hour:02d}:00")
+        + "</div>"
+        "<div style='color:#555'>"
+        + (location or "<span style='color:#9e9e9e'>No location yet</span>")
+        + "</div>"
+        + "</div>"
     )
-else:
-    entries = db.fetch_incidents(limit=20, created_by=user["username"])
-    st.caption(
-        f"Your role ({user['role']}) can see only the records you entered."
+    st.markdown(preview, unsafe_allow_html=True)
+
+    if st.button("Submit incident", type="primary"):
+        record = {
+            "crime_type": crime_type or "",
+            "incident_date": incident_date,
+            "neighbourhood": neighbourhood or "",
+            "hour": None if hour == "Not recorded" else int(hour),
+            "location": location or "",
+            "notes": notes or "",
+        }
+        is_valid, errors = validate_incident_record(record)
+        if not is_valid:
+            for field, message in errors.items():
+                st.error(f"{field}: {message}")
+        else:
+            record["notes"] = validate_notes(record["notes"])
+            new_id = db.insert_incident(record, user["username"], user["role"])
+            log_audit(
+                user["username"],
+                "incident_added",
+                f"id={new_id} type={record['crime_type']}",
+            )
+            st.toast("Incident saved")
+            st.success(
+                f"Incident saved (id {new_id}). It appears in the Prototype "
+                "Entries tab, tagged `source='user'` and kept separate from "
+                "VPD data."
+            )
+
+# ------------------------------------------------------ prototype entries
+with tab_entries:
+    total = db.count_incidents()
+    if has_permission(user, "view_all"):
+        records = db.fetch_incidents(limit=100)
+        st.caption(f"Your role ({user['role']}) can see records from every user.")
+    else:
+        records = db.fetch_incidents(limit=100, created_by=user["username"])
+        st.caption(f"Your role ({user['role']}) can only see the records you entered.")
+
+    mine = [r for r in records if r["created_by"] == user["username"]]
+    latest = records[0] if records else None
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Total entries", f"{total:,}")
+    m2.metric("Your entries", f"{len(mine):,}")
+    m3.metric(
+        "Latest entry",
+        latest["incident_date"] if latest else "\u2014",
     )
-if not entries:
-    st.caption("No prototype entries yet. Submit the form above to create one.")
-else:
-    st.dataframe(entries, width="stretch", hide_index=True)
-    st.caption(
-        "These records are fictional/demo data. They are stored in a separate "
-        "table and are never shown in the public-data analytics pages."
-    )
+
+    if not records:
+        st.info(
+            "No prototype entries yet. Use the **New Incident** tab to add one."
+        )
+    else:
+        st.markdown("### Recent entries")
+        for rec in records[:30]:
+            st.markdown(_record_card(rec), unsafe_allow_html=True)
+        st.caption(
+            "These records are fictional/demo data. They are stored in a "
+            "separate table and are never shown in the public-data analytics pages."
+        )
