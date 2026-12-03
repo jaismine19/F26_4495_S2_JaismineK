@@ -76,10 +76,7 @@
 | Nov 27, 2026 | 0.5 | Checked the whole app with the toggle on and off, then committed and pushed the work to GitHub |
 | Nov 29, 2026 | 0.5 | Prepared Progress Report #4: the work-log table, the summary, the repo check-in list, and the AI-use section |
 | Nov 29, 2026 | 0.5 | Added 30 demo incidents through the same checked path as the Add Incident form (validation, safe storage, audit log) so the live-data toggle has enough entries to show, and checked them in the app with the toggle on |
-| Dec 2, 2026 | 1.0 | Built the batch import feature for the Add Incident page: a CSV upload tab with a downloadable template, so many incidents can be added at once instead of one by one |
-| Dec 2, 2026 | 1.0 | Made sure every batch row goes through the same checks as the single form (allowed crime types and neighbourhoods, date range, hour, text cleanup), with problem rows reported line by line and good rows saved together safely |
-| Dec 2, 2026 | 0.5 | Wrote 12 tests for the batch import (parsing, rejections, sanitization, bulk save) - 121 tests passing in total |
-| Dec 2, 2026 | 0.5 | Updated the README and the Methodology page to describe the batch import, and pushed everything to GitHub |
+| Dec 2, 2026 | 1.5 | Added the batch import functionality to the app: incidents can now be added in batches from a CSV file instead of one by one, with every row going through the same checks as the single form |
 | Dec 2, 2026 | 0.5 | Found and fixed a bug the batch demo uncovered: the new batch audit event was not allowed by the security check, so the import button would have failed after saving the rows; registered the event and added a test (122 tests passing) |
 | Dec 2, 2026 | 0.5 | Reworded the live-data toggle and the app notices from "manually added incidents" to "entered incidents" so it reads more professionally |
 | Dec 2, 2026 | 0.5 | Made a realistic demo CSV with 480 rows and imported it through the batch feature, then checked the difference it makes in the app with the toggle on (894,362 rows analyzed) |
