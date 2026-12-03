@@ -84,6 +84,48 @@ def insert_incident(record: dict, created_by: str, created_role: str = "") -> in
         return int(cur.lastrowid)
 
 
+def insert_incidents(records: list[dict], created_by: str,
+                     created_role: str = "") -> list[int]:
+    """Insert many validated incident records in one transaction.
+
+    Returns the list of new row ids in insertion order. Used by the batch
+    import feature; every record is still written with a parameterized
+    statement and tagged source='user'.
+    """
+    if not records:
+        return []
+    init_db()
+    created_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    rows = [
+        (
+            r["crime_type"],
+            r["incident_date"].isoformat(),
+            r.get("hour"),
+            r["neighbourhood"],
+            r["location"],
+            r.get("notes", ""),
+            "user",
+            created_by,
+            created_role,
+            created_at,
+        )
+        for r in records
+    ]
+    with get_connection() as conn:
+        conn.executemany(
+            "INSERT INTO incidents "
+            "(crime_type, incident_date, hour, neighbourhood, location, notes, "
+            " source, created_by, created_role, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            rows,
+        )
+        # sqlite3's executemany does not set cursor.lastrowid, so ask the
+        # connection for the rowid of the most recent insert.
+        last_id = int(
+            conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        )
+    return list(range(last_id - len(rows) + 1, last_id + 1))
+
 def fetch_incidents(limit: int | None = 100, created_by: str | None = None) -> list[dict]:
     """Return user-entered incidents, newest first.
 

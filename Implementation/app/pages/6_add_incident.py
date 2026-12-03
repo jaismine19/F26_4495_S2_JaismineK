@@ -1,9 +1,10 @@
 """Add Incident - end-to-end secure incident entry (prototype).
 
-Login (RBAC + attempt limiting + audit) -> validated form (allow-lists, date
-checks, sanitization) -> parameterized SQLite insert -> user-entered records
-displayed separately from public VPD data. The audit trail itself is shown on
-the administrator-only Security Activity page.
+Login (RBAC + attempt limiting + audit) -> single-entry validated form OR CSV
+batch import (allow-lists, date checks, sanitization) -> parameterized
+SQLite insert -> user-entered records displayed separately from public VPD
+data. The audit trail itself is shown on the administrator-only Security
+Activity page.
 """
 import html
 from datetime import date
@@ -21,6 +22,12 @@ from app.utils.auth import (
     record_failed_attempt,
     refresh_session,
     reset_attempts,
+)
+from app.utils.batch_import import (
+    MAX_FILE_CHARS,
+    TEMPLATE_CSV,
+    import_batch,
+    parse_batch_csv,
 )
 from app.utils.validation import (
     ALLOWED_CRIME_TYPES,
@@ -95,8 +102,9 @@ def _record_card(rec: dict) -> str:
 
 st.title("Add Incident")
 st.markdown(
-    "Report a new incident. Entries are validated, sanitized, and stored "
-    "securely in a separate table (never mixed into the public VPD data)."
+    "Report a new incident - one at a time or as a CSV batch. Entries are "
+    "validated, sanitized, and stored securely in a separate table (never "
+    "mixed into the public VPD data silently)."
 )
 
 if "user" not in st.session_state:
@@ -166,7 +174,9 @@ else:
         "only see the records you entered yourself."
     )
 
-tab_new, tab_entries = st.tabs(["New Incident", "Prototype Entries"])
+tab_new, tab_batch, tab_entries = st.tabs(
+    ["New Incident", "Batch Import", "Prototype Entries"]
+)
 
 # ------------------------------------------------------------- new incident
 with tab_new:
@@ -280,6 +290,61 @@ with tab_new:
                 "VPD data."
             )
 
+# ------------------------------------------------------------ batch import
+with tab_batch:
+    st.markdown("### Import incidents from a CSV")
+    st.markdown(
+        "Add many incidents at once. Upload a CSV with the columns "
+        "`crime_type, incident_date, hour, neighbourhood, location, notes` - "
+        "every row goes through the same checks as the single form, invalid "
+        "rows are reported with reasons, and valid rows are saved together "
+        "(at most 500 rows per file)."
+    )
+    st.download_button(
+        "Download CSV template",
+        data=TEMPLATE_CSV,
+        file_name="incident_batch_template.csv",
+        mime="text/csv",
+    )
+
+    uploaded = st.file_uploader("Incidents CSV", type=["csv"])
+    if uploaded is not None:
+        if uploaded.size > MAX_FILE_CHARS:
+            st.error("That file is too large for a batch import.")
+        else:
+            content = uploaded.getvalue().decode("utf-8", errors="replace")
+            rows, parse_errors = parse_batch_csv(content)
+            st.caption(
+                f"Preview: {len(rows)} valid-looking row(s), "
+                f"{len(parse_errors)} problem(s) found."
+            )
+            if parse_errors:
+                with st.expander("Problems found while reading the file"):
+                    st.dataframe(parse_errors, hide_index=True, width="stretch")
+
+            if rows and st.button("Import batch", key="import_batch_btn"):
+                result = import_batch(rows, user["username"], user["role"])
+                if result["added"]:
+                    log_audit(
+                        user["username"],
+                        "incident_batch_added",
+                        f"count={result['added']} "
+                        f"ids={','.join(map(str, result['ids'][:20]))}",
+                    )
+                    st.success(
+                        f"Added {result['added']} incident(s) "
+                        f"(ids {result['ids'][0]} to {result['ids'][-1]}). "
+                        "They appear in the Prototype Entries tab."
+                    )
+                for problem in result["rejected"]:
+                    st.warning(
+                        f"Row {problem['row']} skipped: {problem['error']}"
+                    )
+                if result["added"] == 0:
+                    st.error(
+                        "No rows could be imported. Fix the problems and try again."
+                    )
+
 # ------------------------------------------------------ prototype entries
 with tab_entries:
     total = db.count_incidents()
@@ -303,7 +368,8 @@ with tab_entries:
 
     if not records:
         st.info(
-            "No prototype entries yet. Use the **New Incident** tab to add one."
+            "No prototype entries yet. Use the **New Incident** tab to add one, "
+            "or **Batch Import** to add many at once."
         )
     else:
         st.markdown("### Recent entries")
@@ -311,5 +377,6 @@ with tab_entries:
             st.markdown(_record_card(rec), unsafe_allow_html=True)
         st.caption(
             "These records are fictional/demo data. They are stored in a "
-            "separate table and are never shown in the public-data analytics pages."
+            "separate table and only appear in the analytics pages when the "
+            "live-data simulation toggle is on, clearly labelled."
         )

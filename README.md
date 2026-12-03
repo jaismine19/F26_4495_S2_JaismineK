@@ -97,6 +97,11 @@ streamlit run Implementation/app/Home.py
   date, hour, location, notes) -> SQLite (parameterized queries) -> RBAC +
   audit trail -> separate user-entries display (admins see all records,
   other roles only their own)
+- Batch import: CSV upload on the Add Incident page (template download,
+  up to 500 rows) - every row goes through the same allow-list, date, hour,
+  and sanitization checks as the single form; invalid rows are reported with
+  row numbers and reasons, valid rows are inserted in one transaction and
+  written to the audit log
 - Live-data simulation toggle: sidebar switch merges the manually added
   incidents into the public dataset for every analysis page (Overview,
   Temporal, Statistics, Crime Map, Machine Learning) so the app can

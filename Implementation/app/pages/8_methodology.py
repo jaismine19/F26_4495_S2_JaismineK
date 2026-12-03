@@ -26,12 +26,13 @@ st.markdown(
     "5. Geospatial: neighbourhood-level aggregation (median in-bounds UTM "
     "coordinates converted to latitude/longitude); no raw incident points "
     "are ever plotted.\n"
-    "6. Secure entry: user-entered prototype records go through input "
-    "validation and sanitization into SQLite via parameterized queries, "
-    "tagged `source='user'` and kept separate from public data, with an "
-    "append-only audit log. A sidebar toggle (live-data simulation) can "
-    "merge these records into the public dataset for every analysis page; "
-    "they stay tagged `source='user'` and are clearly labelled."
+    "6. Secure entry: user-entered prototype records - singly or as a CSV "
+    "batch - go through input validation and sanitization into SQLite via "
+    "parameterized queries, tagged `source='user'` and kept separate from "
+    "public data, with an append-only audit log. A sidebar toggle (live-data "
+    "simulation) can merge these records into the public dataset for every "
+    "analysis page; they stay tagged `source='user'` and are clearly "
+    "labelled."
 )
 
 st.markdown("### Tech stack")
