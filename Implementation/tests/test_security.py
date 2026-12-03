@@ -33,6 +33,14 @@ class TestAuditLog:
         monkeypatch.setattr(auth, "AUDIT_LOG_PATH", tmp_path / "missing.jsonl")
         assert auth.read_audit_log() == []
 
+    def test_batch_added_event_is_allowed(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(auth, "AUDIT_LOG_PATH", tmp_path / "audit.jsonl")
+        auth.log_audit("entry", "incident_batch_added", "count=2")
+        entries = auth.read_audit_log()
+        assert len(entries) == 1
+        assert entries[0]["event"] == "incident_batch_added"
+        assert entries[0]["detail"] == "count=2"
+
 
 class TestLoginAttempts:
     def test_lockout_after_max_failures(self):

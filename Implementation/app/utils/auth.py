@@ -134,7 +134,13 @@ def validate_password_policy(password: str, username: str = "") -> str | None:
 
 AUDIT_LOG_PATH = Path(__file__).resolve().parents[3] / "data" / "audit_log.jsonl"
 
-AUDIT_EVENTS = ("login_success", "login_failure", "logout", "incident_added")
+AUDIT_EVENTS = (
+    "login_success",
+    "login_failure",
+    "logout",
+    "incident_added",
+    "incident_batch_added",
+)
 
 
 def log_audit(user_id: str | None, event: str, detail: str = "") -> None:
