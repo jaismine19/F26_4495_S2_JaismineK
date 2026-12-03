@@ -19,9 +19,9 @@ live_on = st.session_state.get("include_user_incidents", False)
 included = int(df["SOURCE"].eq("user").sum()) if "SOURCE" in df.columns else 0
 if live_on:
     st.info(
-        f"**Live-data simulation is ON:** {included:,} manually added "
-        "incident(s) are merged into every chart and table on this page. "
-        "Turn the sidebar toggle off to analyze the public dataset only."
+        f"**Live-data simulation is ON:** {included:,} entered incident(s) "
+        "are merged into every chart and table on this page. Turn the "
+        "sidebar toggle off to analyze the public dataset only."
     )
 
 st.markdown("### Key figures")
@@ -29,7 +29,7 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric(
     "Reported incidents",
     f"{len(df):,}",
-    help="Includes the manually added incidents when the live-data "
+    help="Includes the entered incidents when the live-data "
     "simulation toggle is on.",
 )
 c2.metric("Years covered", f"{df['YEAR'].min()} - {df['YEAR'].max()}")

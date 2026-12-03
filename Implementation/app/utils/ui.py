@@ -10,9 +10,9 @@ def under_construction(feature: str) -> None:
 def require_data():
     """Return the crime dataframe or show a friendly setup message.
 
-    When the sidebar "simulate live data" toggle is on, the manually added
-    incidents (prototype.db) are merged into the public dataset, so every
-    page analyzes the combined data.
+    When the sidebar "simulate live data" toggle is on, the incidents entered
+    through the Add Incident page (prototype.db) are merged into the public
+    dataset, so every page analyzes the combined data.
     """
     from app.utils.data_loader import load_crime_data
 

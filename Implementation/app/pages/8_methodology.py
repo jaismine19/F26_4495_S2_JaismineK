@@ -63,7 +63,7 @@ st.markdown(
     "and K-Nearest Neighbours uses a smaller 25,000 reference set; accuracy "
     "is modest and reported as such, with mix-ups mostly between similar "
     "property types.\n"
-    "- **Live-data simulation**: the toggle that merges manually added "
+    "- **Live-data simulation**: the toggle that merges the entered "
     "incidents into the analyses demonstrates how the app would behave if "
     "the data were live and changing. Those rows are demo entries, have no "
     "coordinates (the map counts them per neighbourhood but cannot place "

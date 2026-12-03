@@ -18,11 +18,11 @@ st.set_page_config(
 
 with st.sidebar:
     st.toggle(
-        "Include manually added incidents in all analyses",
+        "Simulate live data (include entered incidents in all analyses)",
         key="include_user_incidents",
         value=False,
         help=(
-            "Simulates live, changing data: incidents added through the "
+            "Simulates live, changing data: incidents entered through the "
             "Add Incident page are merged into the public dataset for every "
             "page (Overview, Temporal, Statistics, Crime Map, Machine "
             "Learning). The simulation is clearly labelled wherever it "
@@ -33,8 +33,8 @@ with st.sidebar:
         from app.utils import db
 
         st.caption(
-            f"Live-data simulation ON - {db.count_incidents()} manually "
-            "added incident(s) are included in every analysis."
+            f"Live-data simulation ON - {db.count_incidents()} entered "
+            "incident(s) are included in every analysis."
         )
 
 pages = [

@@ -35,10 +35,10 @@ live_on = st.session_state.get("include_user_incidents", False)
 included = int(df["SOURCE"].eq("user").sum()) if "SOURCE" in df.columns else 0
 if live_on:
     st.info(
-        f"**Live-data simulation is ON:** {included:,} manually added "
-        "incident(s) are merged into this page's data. The model numbers "
-        "may barely move - a few demo records against ~894,000 public rows "
-        "is expected to have a tiny effect, and the page says so honestly."
+        f"**Live-data simulation is ON:** {included:,} entered incident(s) "
+        "are merged into this page's data. The model numbers may barely "
+        "move - a few demo records against ~894,000 public rows is expected "
+        "to have a tiny effect, and the page says so honestly."
     )
 
 tab_forecast, tab_classify = st.tabs(["Forecast", "Crime-type classification"])
@@ -52,7 +52,7 @@ with tab_forecast:
     )
     st.caption(
         f"Analyzing **{len(df):,}** incidents"
-        + (f" (including {included:,} manually added)" if live_on else "")
+        + (f" (including {included:,} entered)" if live_on else "")
         + "."
     )
 
@@ -187,8 +187,8 @@ with tab_classify:
     )
     st.caption(
         f"Analyzing **{len(df):,}** incidents"
-        + (f" (including {included:,} manually added)" if live_on else "")
-        + (f"; {no_hour_user:,} manually added incident(s) have no recorded "
+        + (f" (including {included:,} entered)" if live_on else "")
+        + (f"; {no_hour_user:,} entered incident(s) have no recorded "
            "hour and are left out of this experiment" if no_hour_user else "")
         + "."
     )
@@ -214,7 +214,7 @@ with tab_classify:
             "kept), and K-Nearest Neighbours uses a smaller 25,000 reference "
             "set. The test set is complete - nothing is hidden from it.\n"
             "- **Entries without a recorded hour are left out** of this "
-            "experiment, because the models use the hour feature. Manually "
+            "experiment, because the models use the hour feature. Entered "
             "added incidents dated 2025-2026 only join the test set, so a "
             "few demo records cannot visibly move the metrics - that is "
             "expected and reported as such."

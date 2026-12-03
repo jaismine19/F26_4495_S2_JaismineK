@@ -33,7 +33,7 @@ def merge_user_incidents(public_df: pd.DataFrame,
                          records: list[dict]) -> pd.DataFrame:
     """Append user-entered incidents to the public dataset, same schema.
 
-    Each manually added record is converted into the public column layout
+    Each entered record is converted into the public column layout
     (TYPE, YEAR, ..., DAY_OF_WEEK, SEASON) and tagged SOURCE='user', while
     the public rows are tagged SOURCE='public'. User-entered records have no
     coordinates, so X/Y are NaN - the map counts them per neighbourhood but
