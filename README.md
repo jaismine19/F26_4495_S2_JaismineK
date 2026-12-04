@@ -1,18 +1,60 @@
 # Vancouver Urban Safety Intelligence Platform
 
+> **Where, When, and How Crime Shapes Vancouver**
+
+A secure web application that turns ~894,000 publicly reported Vancouver
+crime incidents into interactive charts, a privacy-safe neighbourhood map,
+and honest machine learning — with role-based incident entry, CSV batch
+import, and a one-toggle live-data simulation.
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)
+![SQLite](https://img.shields.io/badge/SQLite-storage-003B57?logo=sqlite&logoColor=white)
+![tests](https://img.shields.io/badge/tests-122%20passing-2EA44F)
+
 An applied research project combining data analytics, machine learning,
 geospatial visualization, and cybersecurity to analyze publicly available
 Vancouver crime data through a secure web application prototype.
 
 **Course:** CSIS 4495, Section 002
 **Instructor:** Padmapriya Arasanipalai Kandhadai
+**Demo video:** [watch the mid-course demo](https://1drv.ms/v/c/2b77f5aa417bff14/IQANErsFLXTqRKVawKJ7sKr8AZLSr1EkSvNV6X1yZeSWZk8?e=9aOIn2)
+
+## Screenshots
+
+| Overview | Live-data toggle ON | Crime Map |
+|---|---|---|
+| ![Overview](screenshots/overview.png) | ![Live toggle](screenshots/overview-live-toggle.png) | ![Crime Map](screenshots/crime-map.png) |
+
+| Machine Learning | Batch Import |
+|---|---|
+| ![Machine Learning](screenshots/machine-learning.png) | ![Batch Import](screenshots/batch-import.png) |
 
 ## Team
 
-| Member | Student ID | Role |
+| Member | Role | GitHub |
 |---|---|---|
-| Jaismine Kaur (Team Lead) | 300415820 | Data Analytics |
-| Shashank Chaudhary | 300392521 | Cybersecurity |
+| Jaismine Kaur (Team Lead) | Data Analytics | [@jaismine19](https://github.com/jaismine19) |
+| Shashank Chaudhary | Cybersecurity | [@shashank632](https://github.com/shashank632) |
+
+## Highlights
+
+- **Honest machine learning** - classification trained on 2003-2024 and
+  tested on 2025-2026 (a time-aware split, no leakage), with a
+  most-common-type baseline; forecasts show their measured error instead of
+  pretending to be perfect.
+- **Privacy-safe mapping** - neighbourhood-level aggregation; raw incident
+  locations are never plotted.
+- **Secure incident entry** - login with PBKDF2-hashed passwords, RBAC,
+  login lockout, session hardening, append-only audit log, input
+  validation/sanitization, and parameterized SQL - plus CSV batch import
+  with per-row rejection reporting.
+- **Live-data simulation** - one sidebar toggle merges the entered
+  incidents into every analysis page, clearly labelled, so the app can
+  demonstrate how it behaves with live, changing data.
+- **122 automated tests** across pipeline, stats, geo, clustering,
+  forecast, classification, security, and database modules.
 
 ## Project Structure
 
