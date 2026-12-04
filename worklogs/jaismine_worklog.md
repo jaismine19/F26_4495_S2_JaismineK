@@ -83,3 +83,4 @@
 | Dec 4, 2026 | 1.0 | Prepared the final defense slides: an 11-slide deck covering the problem, the product, and my data-analytics work, within the 5-minute slide limit |
 | Dec 4, 2026 | 1.0 | Wrote the final demo plan with timings - which pages to show, the live-data toggle and batch import demos, and backup paths in case the instructor asks about parts I did not demo |
 | Dec 4, 2026 | 1.0 | Prepared defense question-and-answer practice: likely questions about the machine learning honesty, statistics, data quality, privacy, and the incident-entry features, with short plain-English answers |
+| Dec 4, 2026 | 0.5 | Rebuilt the defense slides around the client-problem-solution flow: project name, the Vancouver Police Department as the client, the three problems, how we solved them, and a side-by-side view of both members' contributions - 7 slides within the 5-minute limit |
