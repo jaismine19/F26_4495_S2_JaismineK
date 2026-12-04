@@ -80,3 +80,6 @@
 | Dec 2, 2026 | 0.5 | Found and fixed a bug the batch demo uncovered: the new batch audit event was not allowed by the security check, so the import button would have failed after saving the rows; registered the event and added a test (122 tests passing) |
 | Dec 2, 2026 | 0.5 | Reworded the live-data toggle and the app notices from "manually added incidents" to "entered incidents" so it reads more professionally |
 | Dec 2, 2026 | 0.5 | Made a realistic demo CSV with 480 rows and imported it through the batch feature, then checked the difference it makes in the app with the toggle on (894,362 rows analyzed) |
+| Dec 4, 2026 | 1.0 | Prepared the final defense slides: an 11-slide deck covering the problem, the product, and my data-analytics work, within the 5-minute slide limit |
+| Dec 4, 2026 | 1.0 | Wrote the final demo plan with timings - which pages to show, the live-data toggle and batch import demos, and backup paths in case the instructor asks about parts I did not demo |
+| Dec 4, 2026 | 1.0 | Prepared defense question-and-answer practice: likely questions about the machine learning honesty, statistics, data quality, privacy, and the incident-entry features, with short plain-English answers |
