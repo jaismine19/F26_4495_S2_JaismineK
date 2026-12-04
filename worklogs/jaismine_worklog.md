@@ -84,3 +84,7 @@
 | Dec 4, 2026 | 1.0 | Wrote the final demo plan with timings - which pages to show, the live-data toggle and batch import demos, and backup paths in case the instructor asks about parts I did not demo |
 | Dec 4, 2026 | 1.0 | Prepared defense question-and-answer practice: likely questions about the machine learning honesty, statistics, data quality, privacy, and the incident-entry features, with short plain-English answers |
 | Dec 4, 2026 | 0.5 | Rebuilt the defense slides around the client-problem-solution flow: project name, the Vancouver Police Department as the client, the three problems, how we solved them, and a side-by-side view of both members' contributions - 7 slides within the 5-minute limit |
+| Dec 4, 2026 | 0.5 | Added the slides the final checklist requires: novelty, utility, the full framework and tech stack, challenges faced, and lessons learned - 12 slides in total, with plain-English speaker notes on every slide |
+| Dec 4, 2026 | 1.0 | Took real screenshots of every page of the running app (overview, live-data toggle, temporal, map, machine learning, statistics, add incident, batch import) |
+| Dec 4, 2026 | 1.0 | Wrote the User Instructions Guide with step-by-step usage and the screenshots, and saved it as a document and a PDF under DocumentsAndReports |
+| Dec 4, 2026 | 0.5 | Expanded the README installation section: prerequisites, the three data-pipeline steps, how to run the app, the demo logins, and a link to the user guide |

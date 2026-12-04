@@ -35,17 +35,41 @@ F26_4495_S2_JaismineK/
 
 ## Setup
 
+Requirements: Python 3.11 or newer, and an internet connection for the
+one-time data download.
+
 ```bash
+# 1. Create and activate a virtual environment
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 2. Install the dependencies
 pip install -r requirements.txt
+
+# 3. Download and prepare the VPD dataset (one time, from the repo root)
+python Implementation/scripts/00_download_data.py   # download + extract raw data
+python Implementation/scripts/01_inspect_data.py    # generate quality summary
+python Implementation/scripts/02_clean_data.py      # clean data + write cleaning log
 ```
 
-Run the app from the repository root:
+## Run the app
+
+From the repository root:
 
 ```bash
 streamlit run Implementation/app/Home.py
 ```
+
+Then open the printed URL (usually http://localhost:8501).
+
+- **Demo logins** for the Add Incident / Audit Log pages: `admin`,
+  `analyst`, or `entry` (passwords are shown on the app's Security page).
+- **Live-data simulation:** flip the sidebar toggle to merge the entered
+  incidents into every analysis page.
+- **Tests:** run the full suite with `pytest Implementation/tests/ -v`.
+- **Step-by-step user instructions with screenshots:** see
+  `DocumentsAndReports/UserInstructionsGuide.pdf` (also reproduced in the
+  final report appendix).
 
 ## Current Progress
 
