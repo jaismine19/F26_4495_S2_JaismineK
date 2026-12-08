@@ -50,3 +50,4 @@
 | Nov 30, 2026 | 1.0 | Title/Authors/Abstract: drafted the product title, author list, and 50-word abstract in plain English and filled the course template |
 | Nov 30, 2026 | 1.5 | Final report: began drafting the joint final report (title page, introduction with literature review and hypotheses, project summary, changes to proposal, completion timeline) in simple English |
 | Dec 2, 2026 | 2.0 | Final report: generated the Gantt chart, added literature citations (predictive policing, spatio-temporal analysis, threat modelling), generated and embedded page screenshots, and integrated Jaismine's batch-import feature with the updated 122-test count |
+| Dec 5, 2026 | 2.0 | Security Health dashboard: built a new page that computes a live 0-100 security score from the threat-model controls (gauge + KPI cards + colour-coded checklist) and reads live failed-login and activity numbers from the audit log; added the security_health module and 5 tests (127 passing) |

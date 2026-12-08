@@ -141,7 +141,7 @@ Then open the printed URL (usually http://localhost:8501).
 | ML | Scikit-learn classification (Logistic Regression, Decision Tree, Random Forest, KNN vs most-common baseline; time-aware split; temporal vs temporal+geo feature experiments) + moving-average/seasonal-naive baseline forecast with MAE/RMSE |
 | Data | VPD GeoDASH CSV pipeline (pandas) + SQLite (user-entered records) |
 | Security | PBKDF2 password hashing, password policy, RBAC, login lockout, session hardening (fresh id + expiry), append-only audit log, input validation/sanitization, parameterized SQL, pip-audit dependency scanning |
-| Testing | pytest (102 tests: pipeline, security, stats, geo, clustering, forecast, classification, db) |
+| Testing | pytest (127 tests: pipeline, security, stats, geo, clustering, forecast, classification, db, security health) |
 
 ### Completed so far
 
@@ -157,8 +157,8 @@ Then open the printed URL (usually http://localhost:8501).
 - Privacy review & data protection requirements (`docs/security/privacy_and_data_protection.md`)
 - Reproducible download, inspection, and cleaning scripts (`Implementation/scripts/`)
 - Streamlit app: Overview, Temporal Analysis, Statistical Analysis, Crime Map,
-  Machine Learning, Add Incident, Security, Methodology, and Security Activity
-  dashboard pages
+  Machine Learning, Add Incident, Security, Methodology, Security Activity
+  dashboard, and Security Health dashboard pages
 - End-to-end Add Incident feature: validated form (crime type, neighbourhood,
   date, hour, location, notes) -> SQLite (parameterized queries) -> RBAC +
   audit trail -> separate user-entries display (admins see all records,
@@ -168,6 +168,9 @@ Then open the printed URL (usually http://localhost:8501).
   and sanitization checks as the single form; invalid rows are reported with
   row numbers and reasons, valid rows are inserted in one transaction and
   written to the audit log
+- Security Health dashboard: a live 0-100 security score computed from the
+  threat-model controls (gauge + KPI cards + colour-coded checklist) with
+  live failed-login and activity numbers read from the audit log
 - Live-data simulation toggle: sidebar switch merges the manually added
   incidents into the public dataset for every analysis page (Overview,
   Temporal, Statistics, Crime Map, Machine Learning) so the app can
@@ -191,7 +194,7 @@ Then open the printed URL (usually http://localhost:8501).
 - Temporal & pandemic analysis notebook (`notebooks/02_temporal_and_pandemic_analysis.ipynb`):
   crime-type hour patterns, redacted-timestamp finding, COVID comparison,
   seasonality and neighbourhood-change hypotheses
-- Test suite: 102 tests passing (pipeline, security, stats, geo, clustering,
+- Test suite: 127 tests passing (pipeline, security, stats, geo, clustering,
   forecast, classification, db) - run with `pytest Implementation/tests/ -v`
 - Password policy: `validate_password_policy` helper in `app/utils/auth.py`
   (min length 8, letter + digit, common/breached-password deny-list, no

@@ -117,14 +117,14 @@ Trust boundaries:
 | 8 | Data minimization & coordinate generalization | Medium | Partially implemented - user-entered incidents stored in a separate SQLite DB (`data/prototype.db`) with block-level locations only; map generalization later |
 | 9 | Dependency scanning (pip-audit) | Medium | Implemented - ran pip-audit (Oct 29): found 41 vulnerabilities in certifi + pillow, upgraded to patched versions, re-scan clean (see `docs/security/dependency_scan_report.md`) |
 | 10 | Secrets management (no keys in repo) | High | In place - `.gitignore`, no credentials committed |
-| 11 | Functional + security test checklist | Medium | Implemented - 102 tests total (28 security tests in `tests/test_security.py` including audit log, lockout, RBAC matrix, password verification, password policy, sessions; plus SQL-injection tests in `tests/test_db.py`) |
+| 11 | Functional + security test checklist | Medium | Implemented - 127 tests total (33 security tests in `tests/test_security.py` including audit log, lockout, RBAC matrix, password verification, password policy, sessions; plus SQL-injection tests in `tests/test_db.py`) |
 
 ## 6. Security Testing Results
 
 Testing was performed in two ways: automated tests (pytest) and manual
 OWASP-style attack tests.
 
-- **Automated:** 102 tests passing, including security tests covering the
+- **Automated:** 127 tests passing, including security tests covering the
   audit log, login lockout, RBAC matrix, password verification, password
   policy, session handling, and SQL-injection safety.
 - **Manual:** 10 OWASP-style attack cases tested and all passed, documented in
@@ -134,6 +134,10 @@ OWASP-style attack tests.
 - **Dependency scan:** `pip-audit` run; 41 vulnerabilities found in certifi
   and pillow, fixed by upgrading, re-scan clean
   (`docs/security/dependency_scan_report.md`).
+- **Security Health dashboard:** a public page that visualizes the controls
+  in section 5 as a colour-coded checklist and computes a live 0-100 security
+  score from them, alongside live failed-login and activity numbers read from
+  the audit log.
 
 Remaining before final submission: re-run the automated suite and `pip-audit`,
 and review the audit log after the final demo.
@@ -156,3 +160,4 @@ and review the audit log after the final demo.
 | Nov 4, 2026 | 0.6 | Shashank Chaudhary | Session hardening implemented (fresh session id per login, 30-min sliding expiry, logout clears session) with 6 tests; manual OWASP-style testing log added (10 cases, all passed); controls 6, 11 updated |
 | Nov 4, 2026 | 1.0 | Shashank Chaudhary | Finalized: STRIDE statuses updated to reflect implemented mitigations, controls table completed, Security Testing Results section added (87 tests + manual testing + pip-audit) |
 | Nov 21, 2026 | 1.1 | Shashank Chaudhary | Added password-policy helper with tests (`auth.py`); updated spoofing/control 1 statuses; refreshed test counts (87 -> 102) and re-confirmed pip-audit clean |
+| Dec 5, 2026 | 1.2 | Shashank Chaudhary | Added the Security Health dashboard (live security score + colour-coded controls checklist read from the audit log); refreshed test count 102 -> 127 |

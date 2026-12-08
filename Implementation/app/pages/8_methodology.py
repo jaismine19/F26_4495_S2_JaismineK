@@ -45,7 +45,7 @@ st.markdown(
     "- **Storage:** SQLite (user records only; VPD data stays read-only)\n"
     "- **Security:** PBKDF2 hashing, RBAC, login lockout, audit log, "
     "input validation, parameterized SQL, password policy\n"
-    "- **Testing:** pytest (102 tests)"
+    "- **Testing:** pytest (127 tests)"
 )
 
 st.markdown("### Limitations")

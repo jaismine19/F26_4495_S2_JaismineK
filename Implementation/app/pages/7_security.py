@@ -9,7 +9,7 @@ st.markdown(
 
 st.markdown("### Threat model status")
 st.markdown(
-    "- **Threat model v1.0 (final)** (`docs/security/threat_model.md`): assets, "
+    "- **Threat model v1.2** (`docs/security/threat_model.md`): assets, "
     "threat actors, STRIDE analysis, OWASP Top 10 relevance, controls, and "
     "security testing results."
 )
@@ -17,6 +17,10 @@ st.markdown(
     "- **Privacy review v0.1** (`docs/security/privacy_and_data_protection.md`): "
     "data inventory, privacy principles, credential handling, and location-data "
     "handling."
+)
+st.markdown(
+    "- **Security Health** page: see a live 0-100 security score and the "
+    "colour-coded controls checklist."
 )
 
 st.markdown("### Controls")
