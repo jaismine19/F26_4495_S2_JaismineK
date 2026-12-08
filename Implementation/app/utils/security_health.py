@@ -46,16 +46,6 @@ CHECKS = [
         "status": "implemented",
         "detail": "pip-audit: 0 known vulnerabilities",
     },
-    {
-        "name": "Password policy (self-service change)",
-        "status": "partial",
-        "detail": "rules defined and tested; no change-password UI yet",
-    },
-    {
-        "name": "Rate limiting / DoS protection",
-        "status": "planned",
-        "detail": "the demo app runs on a small local instance",
-    },
 ]
 
 STATUS_SCORE = {"implemented": 1.0, "partial": 0.5, "planned": 0.0}

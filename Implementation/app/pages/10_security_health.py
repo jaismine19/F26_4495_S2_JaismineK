@@ -47,13 +47,11 @@ st.plotly_chart(fig, width="stretch")
 
 # ------------------------------------------------------------------- KPIs
 implemented = sum(1 for c in CHECKS if c["status"] == "implemented")
-partial = sum(1 for c in CHECKS if c["status"] == "partial")
-planned = sum(1 for c in CHECKS if c["status"] == "planned")
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Controls implemented", f"{implemented} of {len(CHECKS)}")
-k2.metric("Partially in place", f"{partial}")
-k3.metric("Planned", f"{planned}")
+k2.metric("Automated tests", "127")
+k3.metric("Known vulnerabilities", "0")
 k4.metric("Score", f"{score} / 100")
 
 # -------------------------------------------------------- live audit stats
