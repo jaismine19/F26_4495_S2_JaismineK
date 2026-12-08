@@ -30,19 +30,16 @@ DEMO_USERS = {
         "password_hash": "93b2f2299ce1e2951221882120017a51070dc886134ec61512ca71a1dd7da666",
         "salt": "40b1c4d9aded2db4b8f231711a611302",
         "role": "Administrator",
-        "password": "demo_admin_123",
     },
     "analyst": {
         "password_hash": "444018535e53953b710f7dc4f535355ff98796a75595e6e805c2830b2f395da8",
         "salt": "d360cd6cdbebdb787769407c5eb068f3",
         "role": "Analyst",
-        "password": "demo_analyst_123",
     },
     "entry": {
         "password_hash": "c8d29dff00ad3e6d77a04d5139f3b520ff881156ee0bf256590f9c28ca99d299",
         "salt": "d69e1fc5bb656399d1a3c6b2a5e6e9df",
         "role": "Data Entry",
-        "password": "demo_entry_123",
     },
 }
 

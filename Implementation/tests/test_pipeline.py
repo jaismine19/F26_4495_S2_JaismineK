@@ -129,9 +129,15 @@ class TestAuth:
         assert not auth.has_permission(None, "add_incident")
 
     def test_demo_hashes_match_store(self):
-        for username, stored in auth.DEMO_USERS.items():
+        demo_passwords = {
+            "admin": "demo_admin_123",
+            "analyst": "demo_analyst_123",
+            "entry": "demo_entry_123",
+        }
+        for username, password in demo_passwords.items():
+            stored = auth.DEMO_USERS[username]
             assert auth.verify_password(
-                stored["password"], stored["password_hash"], stored["salt"]
+                password, stored["password_hash"], stored["salt"]
             )
 
 
